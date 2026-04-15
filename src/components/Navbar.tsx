@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 
-const navLinks = ["Services", "Portfolio", "About", "Contact Me"];
+const navLinks = ["Experience", "Portfolio", "About", "Contact Me"];
 
 const Navbar = () => {
   return (

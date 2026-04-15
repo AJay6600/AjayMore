@@ -1,5 +1,11 @@
 import heroPortrait from "@/assets/hero-portrait.jpg";
-import { Instagram } from "lucide-react";
+import { Instagram, Linkedin, Github } from "lucide-react";
+
+const socialLinks = [
+  { icon: Instagram, href: "#", label: "Instagram" },
+  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { icon: Github, href: "#", label: "GitHub" },
+];
 
 const HeroSection = () => {
   return (
@@ -11,21 +17,16 @@ const HeroSection = () => {
 
       {/* Social icons - left side */}
       <div className="hidden md:flex flex-col gap-5 absolute left-8 top-1/2 -translate-y-1/2 z-10">
-        {[Instagram].map((Icon, i) => (
+        {socialLinks.map(({ icon: Icon, href, label }) => (
           <a
-            key={i}
-            href="#"
+            key={label}
+            href={href}
+            aria-label={label}
             className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
           >
             <Icon className="w-4 h-4" />
           </a>
         ))}
-        <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-colors text-xs font-bold">
-          Bē
-        </a>
-        <a href="#" className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-foreground transition-colors">
-          <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="5" cy="12" r="2.5"/></svg>
-        </a>
       </div>
 
       {/* Decorative arcs */}
