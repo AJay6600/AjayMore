@@ -6,7 +6,7 @@ const HeroSection = () => {
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20 px-4">
       {/* Background blobs */}
       <div className="absolute top-20 right-10 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-primary/10 to-transparent blur-3xl pointer-events-none" />
-      <div className="absolute bottom-40 left-20 w-[300px] h-[300px] rounded-full bg-gradient-to-tr from-pink-200/30 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute bottom-40 left-20 w-[300px] h-[300px] rounded-full blur-3xl pointer-events-none" style={{ background: 'radial-gradient(circle, hsl(330 70% 85% / 0.3), transparent)' }} />
       <div className="absolute top-40 left-10 w-[200px] h-[200px] rounded-full bg-gradient-to-br from-primary/5 to-transparent blur-2xl pointer-events-none" />
 
       {/* Social icons - left side */}
