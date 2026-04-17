@@ -1,28 +1,44 @@
 import {
-  Code2, Cpu, Globe, Server, Database, Brain, Wrench,
-  Smartphone, Layout, Terminal, GitBranch, Figma,
+  Code2, Server, Database, Brain, Wrench, Layout,
+  Github, ExternalLink, ArrowUpRight,
 } from "lucide-react";
 
 const projects = [
   {
     title: "E-Commerce Platform",
     category: "Web Development",
+    description: "Full-stack shopping experience with cart, checkout, and admin dashboard.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+    tech: ["React.js", "Node.js", "MongoDB", "Tailwind CSS"],
+    github: "https://github.com",
+    demo: "https://example.com",
   },
   {
     title: "Finance Dashboard",
     category: "UI/UX Design",
+    description: "Interactive analytics dashboard with charts, filters, and real-time data.",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+    tech: ["TypeScript", "React.js", "GraphQL", "PostgreSQL"],
+    github: "https://github.com",
+    demo: "https://example.com",
   },
   {
     title: "Travel App",
     category: "Mobile Development",
+    description: "Cross-platform mobile app for itinerary planning and bookings.",
     image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&h=400&fit=crop",
+    tech: ["React Native", "Express.js", "MongoDB", "OAuth"],
+    github: "https://github.com",
+    demo: "https://example.com",
   },
   {
-    title: "Brand Identity",
-    category: "Brand Strategy",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop",
+    title: "AI Chat Assistant",
+    category: "AI & Automation",
+    description: "Conversational assistant with retrieval-augmented generation workflows.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=400&fit=crop",
+    tech: ["Python", "LangChain", "GenAI", "N8N"],
+    github: "https://github.com",
+    demo: "https://example.com",
   },
 ];
 
@@ -97,22 +113,72 @@ const PortfolioSection = () => {
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-24">
           {projects.map((project) => (
-            <div
+            <article
               key={project.title}
-              className="group relative rounded-2xl overflow-hidden cursor-pointer"
+              className="group relative flex flex-col rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300"
             >
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-foreground/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center">
-                <h3 className="font-heading text-2xl font-bold text-background mb-2">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-background/70">{project.category}</p>
+              {/* Image */}
+              <div className="relative overflow-hidden h-56">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
+                <span className="absolute top-4 left-4 inline-flex items-center px-3 py-1 rounded-full text-[11px] font-medium tracking-wider uppercase bg-background/90 text-primary backdrop-blur-sm border border-primary/20">
+                  {project.category}
+                </span>
               </div>
-            </div>
+
+              {/* Details */}
+              <div className="flex flex-col flex-1 p-6">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="font-heading text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    {project.title}
+                  </h3>
+                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+                </div>
+                <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+                  {project.description}
+                </p>
+
+                {/* Tech tags */}
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium bg-primary/5 text-foreground/80 border border-primary/15"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Links */}
+                <div className="mt-auto flex items-center gap-3 pt-4 border-t border-border">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors"
+                  >
+                    <Github className="w-4 h-4" />
+                    GitHub
+                  </a>
+                  <span className="w-px h-4 bg-border" />
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Live Demo
+                  </a>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
 
