@@ -58,15 +58,15 @@ const Navbar = () => {
         </a>
       </nav>
 
-      {/* Floating pill nav — always on mobile, shown on desktop after scrolling */}
+      {/* Floating pill nav — always on mobile, shown after scrolling on desktop. Anchored bottom on both. */}
       <nav
-        className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-300 bottom-6 md:bottom-auto md:top-6 ${
+        className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-300 bottom-6 ${
           scrolled
             ? "md:opacity-100 md:translate-y-0 md:pointer-events-auto"
-            : "md:opacity-0 md:-translate-y-4 md:pointer-events-none"
+            : "md:opacity-0 md:translate-y-4 md:pointer-events-none"
         }`}
       >
-        <ul className="flex items-center gap-1 px-3 py-2 rounded-full bg-background/90 backdrop-blur-md border border-border shadow-lg shadow-foreground/5">
+        <ul className="flex items-center gap-1 px-3 py-2 rounded-full bg-background/40 backdrop-blur-xl border border-border/40 shadow-lg shadow-foreground/5">
           <li>
             <a
               href="#"
