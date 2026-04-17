@@ -33,41 +33,53 @@ const HeroSection = () => {
       <div className="absolute top-32 right-1/4 w-[180px] h-[180px] rounded-full border border-muted-foreground/15 pointer-events-none" />
       <div className="absolute bottom-60 left-1/4 w-[60px] h-[60px] rounded-full border border-muted-foreground/10 pointer-events-none" />
 
-      {/* Portrait with circular frame */}
-      <div className="relative mb-6">
-        {/* Green decorative curves */}
-        <svg className="absolute -inset-8 w-[calc(100%+64px)] h-[calc(100%+64px)] pointer-events-none" viewBox="0 0 400 450" fill="none">
-          <ellipse cx="200" cy="225" rx="140" ry="180" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
-          <path d="M120 100 Q80 225 140 380" stroke="hsl(var(--primary))" strokeWidth="1.5" fill="none" opacity="0.6" />
-          <path d="M280 80 Q340 225 260 400" stroke="hsl(var(--primary))" strokeWidth="1.5" fill="none" opacity="0.6" />
+      {/* Portrait with creative frame */}
+      <div className="relative mb-6 group">
+        {/* Soft glow halo */}
+        <div className="absolute inset-0 -m-6 rounded-[45%] bg-gradient-to-br from-primary/30 via-primary/10 to-transparent blur-2xl opacity-70 pointer-events-none" />
+
+        {/* Dashed orbiting ring */}
+        <svg className="absolute -inset-10 w-[calc(100%+80px)] h-[calc(100%+80px)] pointer-events-none animate-spin" style={{ animationDuration: '40s' }} viewBox="0 0 400 450" fill="none">
+          <ellipse cx="200" cy="225" rx="155" ry="195" stroke="hsl(var(--primary))" strokeWidth="1.2" strokeDasharray="3 8" opacity="0.45" />
         </svg>
 
-        {/* "COME ON LET'S TALK" circular text */}
-        <div className="absolute -right-16 top-4 w-24 h-24">
-          <svg viewBox="0 0 100 100" className="w-full h-full animate-spin" style={{ animationDuration: '10s' }}>
-            <defs>
-              <path id="circle" d="M 50,50 m -35,0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" />
-            </defs>
-            <text className="text-[11px] fill-muted-foreground uppercase tracking-[3px]" style={{ fontFamily: 'var(--font-body)' }}>
-              <textPath href="#circle">COME ON LET'S TALK • </textPath>
-            </text>
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-6 h-6 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center">
-              <svg className="w-3 h-3 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </div>
+        {/* Gradient sweep arcs */}
+        <svg className="absolute -inset-6 w-[calc(100%+48px)] h-[calc(100%+48px)] pointer-events-none" viewBox="0 0 400 450" fill="none">
+          <defs>
+            <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M120 90 Q70 225 145 390" stroke="url(#arcGrad)" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M285 75 Q345 225 255 405" stroke="url(#arcGrad)" strokeWidth="2" fill="none" strokeLinecap="round" />
+        </svg>
+
+        {/* Floating accent dots */}
+        <span className="absolute -top-2 -left-4 w-3 h-3 rounded-full bg-primary shadow-[0_0_20px_hsl(var(--primary))] animate-pulse" />
+        <span className="absolute top-1/4 -right-6 w-2 h-2 rounded-full bg-primary/60 animate-pulse" style={{ animationDelay: '0.6s' }} />
+        <span className="absolute bottom-8 -left-6 w-2.5 h-2.5 rounded-full bg-primary/40 animate-pulse" style={{ animationDelay: '1.2s' }} />
+
+        {/* Photo with gradient ring frame */}
+        <div className="relative z-10 p-[3px] rounded-[40%] bg-gradient-to-br from-primary via-primary/40 to-transparent shadow-2xl shadow-primary/20 transition-transform duration-500 group-hover:scale-[1.02]">
+          <div className="w-64 h-72 md:w-72 md:h-80 rounded-[40%] overflow-hidden bg-card">
+            <img
+              src={heroPortrait}
+              alt="Scott Eastwood portrait"
+              className="w-full h-full object-cover object-top"
+              width={512}
+              height={640}
+            />
           </div>
         </div>
 
-        {/* Photo circle */}
-        <div className="w-64 h-72 md:w-72 md:h-80 rounded-[40%] overflow-hidden border-2 border-primary/20 relative z-10">
-          <img
-            src={heroPortrait}
-            alt="Scott Eastwood portrait"
-            className="w-full h-full object-cover object-top"
-            width={512}
-            height={640}
-          />
+        {/* Available for work pill */}
+        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-background/90 backdrop-blur-md border border-border shadow-lg whitespace-nowrap">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+          </span>
+          <span className="text-[11px] font-medium tracking-wider uppercase text-foreground">Available for work</span>
         </div>
       </div>
 
