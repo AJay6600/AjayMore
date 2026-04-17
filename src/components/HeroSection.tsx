@@ -73,15 +73,8 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Available for work pill */}
-        <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-background/90 backdrop-blur-md border border-border shadow-lg whitespace-nowrap">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-          </span>
-          <span className="text-[11px] font-medium tracking-wider uppercase text-foreground">Available for work</span>
-        </div>
       </div>
+
 
       {/* Name and title */}
       <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-foreground tracking-tight text-center mt-4">
