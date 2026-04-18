@@ -127,13 +127,14 @@ const PortfolioSection = () => {
     >
       <div className="max-w-6xl mx-auto">
         <p className="text-sm tracking-[0.3em] uppercase text-primary font-body mb-3">
-          Recent Work
+          {/* Recent Work */}
+          What I Know
         </p>
         <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-16">
           My Portfolio
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+        {/* <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
           {featured.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}
@@ -149,14 +150,14 @@ const PortfolioSection = () => {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
-        )}
+        )} */}
 
-        <p className="text-sm tracking-[0.3em] uppercase text-primary font-body mb-3">
+        {/* <p className="text-sm tracking-[0.3em] uppercase text-primary font-body mb-3">
           What I Know
         </p>
         <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-16">
           Skill Set
-        </h2>
+        </h2> */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((cat) => {
