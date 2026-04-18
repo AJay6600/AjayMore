@@ -1,4 +1,11 @@
-import { Download, Home, User, Briefcase, FolderKanban, Mail } from "lucide-react";
+import {
+  Download,
+  Home,
+  User,
+  Briefcase,
+  FolderKanban,
+  Mail,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 
 const navLinks = [
@@ -26,14 +33,18 @@ const Navbar = () => {
       {/* Top navbar — desktop only, hides once scrolled past hero */}
       <nav
         className={`fixed top-0 left-0 right-0 z-50 hidden md:flex items-center justify-between px-8 md:px-16 py-5 bg-background/80 backdrop-blur-sm transition-all duration-300 ${
-          scrolled ? "opacity-0 -translate-y-full pointer-events-none" : "opacity-100 translate-y-0"
+          scrolled
+            ? "opacity-0 -translate-y-full pointer-events-none"
+            : "opacity-100 translate-y-0"
         }`}
       >
         <a href="#" className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-heading font-bold text-sm">
-            S
+            A
           </div>
-          <span className="font-heading font-bold text-lg text-foreground">sewood</span>
+          <span className="font-heading font-bold text-lg text-foreground">
+            Ajay
+          </span>
         </a>
 
         <ul className="flex items-center gap-8">
